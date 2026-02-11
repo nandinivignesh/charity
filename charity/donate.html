@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link href="https://fonts.googleapis.com/css2?family=Italianno&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.8/dist/umd/popper.min.js" integrity="sha384-I7E8VVD/ismYTF4hNIPjVp/Zjvgyol6VFvRkX/vR+Vc4jQkC+hVqc2pM8ODewa9r" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.min.js" integrity="sha384-G/EV+4j2dNv+tEPo3++6LCgdCROaejBqfUeNjuKAiuXbjrxilcCdDz6ZAVfHWe1Y" crossorigin="anonymous"></script>
+    <link rel="stylesheet" href="css/index.css">
+    <script src="script.js"></script>
+    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.6/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-4Q6Gf2aSP4eDXB8Miphtr37CMZZQ5oXLH2yaXMJ2w8e2ZtHTl7GptT4jmndRuHDT" crossorigin="anonymous">
+</head>
+<style>
+    .banner{
+        background-image: url(images/Depth\ 6\,\ Frame\ 5.jpg);
+        height: 700px;
+        background-repeat: no-repeat;
+        background-size: cover;
+    }
+
+    .amount-btn {
+            padding: 10px 20px;
+            margin: 5px;
+            border: 1px solid;
+            background-color: gainsboro;
+            color: black;
+            cursor: pointer;
+            border-radius: 5px;
+            border: none;
+            box-shadow: 0px 0px 2px;
+            width: 90px;
+        }
+
+        .amount-btn.active {
+            background-color: navy;
+            color: white;
+        }
+
+        select {
+            padding: 10px;
+            margin-top: 15px;
+            width: 250px;
+            height: 40px;
+        }
+
+        .donate-btn {
+            margin-top: 20px;
+            padding: 12px 25px;
+            background-color: navy;
+            color: white;
+            border: none;
+            cursor: not-allowed;
+            border-radius: 5px;
+            width: 200px;
+            margin-left: 130px;
+        }
+        .donate-btn.active:hover{
+            background-color: navy;
+        }
+       .donate-btn a{
+        color: white;
+        text-decoration: none;
+       }
+        .donate-btn.active {
+            background-color: rgb(92, 92, 235);
+            cursor: pointer;
+        }
+       .leftbutton{
+        display: flex;
+        flex-direction: column;
+       }
+        .rightbutton{
+        display: flex;
+        flex-direction: column;
+       }
+       .details{
+        display: flex;
+        gap: 200px;
+       }
+       .donatesecure{
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+       }
+       @media(max-width:600px){
+        .details{
+            flex-direction: column;
+            align-items: center;
+        }
+        .donate-btn{
+            margin-left: 50px;
+        }
+        
+       }
+</style>
+<body>
+    <nav class="navbar navbar-expand-lg bg-light text-dark" >
+    <div class="container-fluid">
+        <a class="navbar-brand" href="#">HopeHands Foundation</a>
+
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
+            data-bs-target="#navbarNav">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="navbarNav">
+            <ul class="navbar-nav ms-auto">
+                <li class="nav-item" >
+                    <a class="nav-link" href="index.html">Home</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="about.html">About Us</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="causes.html">Causes</a>
+                </li>
+                <li class="nav-item" style="text-decoration: underline;">
+                    <a class="nav-link" href="donate.html">Donate</a>
+                </li>
+                <li class="nav-item" >
+                    <a class="nav-link" href="contact.html">Contact</a>
+                </li>
+            </ul>
+
+            <a href="donate.html" class="btn text-white ms-3" style="background-color: navy;">Donate Now</a>
+        </div>
+    </div>
+</nav>
+<div class="para">
+    <h4>Make a Difference Today</h4>
+    <p>Your generous donation will help us continue our mission to support communities in need.Choose an amount below or enter a custom amount to make a secure donation</p>
+</div>
+<div class="donor">
+    <h4>Donor information</h4>
+    <form class="form">
+        <div class="label1">
+       
+        <input 
+  type="text" 
+  id="name" 
+  placeholder="Name"
+/>
+    </div>
+    <div class="label1">
+      
+        <input 
+  type="email" 
+  id="email" 
+  placeholder="Email"
+/>
+    </div>
+    <div class="label1">
+      
+        <input 
+  type="text" 
+  id="address" 
+  placeholder="Address"
+/>
+    </div>
+    <p id="errorMsg" style="color:red;"></p>
+    </form>
+    <h4 style="margin-top: 30px;">Select Donation Amount</h4>
+    <div class="amountbutton">
+<div class="leftbutton">
+    <button class="amount-btn" onclick="selectAmount(this, 500)">500</button>
+
+ <button class="amount-btn" onclick="selectAmount(this, 2000)">2000</button>
+</div>
+<div class="rightbutton">
+
+<button class="amount-btn" onclick="selectAmount(this, 1000)">1000</button>
+<button class="amount-btn" onclick="selectAmount(this, 'custom')">Custom</button></div>
+
+    </div>
+<p id="errorMsg" style="color:red;"></p>
+    <div class="details">
+<select id="cause" onchange="enableDonate()">
+    <option value="">-- Select a Cause --</option>
+    <option>Healthcare of Children</option>
+    <option>Education for All</option>
+    <option>Poverty Relief</option>
+    <option>Environmental Regrowth</option>
+</select>
+<div class="donatesecure">
+
+<button id="donateBtn" class="donate-btn">
+    Donate Securely
+</button>
+
+<p>Your Donation is safe with us.We use secure payment processing</p>
+</div>
+    </div>
+</div>
+
+<footer class="footer">
+        <div class="footer1">
+         <ul>
+            <li>About Us</li>
+            <li>Our Programs</li>
+            <li>Volunteer</li>
+            <li>Donate</li>
+            <li>Contact</li>
+         </ul>
+        </div>
+        <div class="footericons">
+            <i class='bx bxl-facebook-circle'></i>
+            <i class='bx bxl-twitter'></i>
+            <i class='bx bxl-instagram'></i>
+            <i class='bx bxl-linkedin-square' ></i>
+        </div>
+        <p>&copy; 2024 HopeHands Foundation.All rights reserved</p>
+    </footer>
+
+     <script>
+  const nameInput = document.getElementById("name");
+  const emailInput = document.getElementById("email");
+  const addressInput = document.getElementById("address");
+
+  nameInput.addEventListener("focus", function () {
+    if (nameInput.value === "") {
+      nameInput.value = "ABISHEK"; // demo value
+    }
+  });
+
+  emailInput.addEventListener("focus", function () {
+    if (emailInput.value === "") {
+      emailInput.value = "abishek123@gmail.com"; // demo OTP
+    }
+  });
+
+addressInput.addEventListener("focus", function () {
+  if (addressInput.value === "") {
+    addressInput.value = "102 ,4th corner,main road,kilambakkam,chennai-600009";
+  }
+});
+
+// amount button
+
+let selectedAmount = null;
+
+function selectAmount(button, amount) {
+    selectedAmount = amount;
+
+    // remove active class from all buttons
+    document.querySelectorAll('.amount-btn').forEach(btn => {
+        btn.classList.remove('active');
+    });
+
+    // add active class to clicked button
+    button.classList.add('active');
+}
+
+function enableDonate() {
+    const cause = document.getElementById("cause").value;
+    const donateBtn = document.getElementById("donateBtn");
+
+    if (cause !== "") {
+        donateBtn.classList.add("active");
+        donateBtn.disabled = false;
+    } else {
+        donateBtn.classList.remove("active");
+        donateBtn.disabled = true;
+    }
+}
+
+
+
+
+
+let selectedAmounts = null;
+  
+
+function selectAmounts(amount) {
+    selectedAmounts = amount;
+
+    // highlight selected button
+    document.querySelectorAll(".amount-btn").forEach(btn => {
+        btn.style.backgroundColor = "";
+    });
+
+    event.target.style.backgroundColor = "blue";
+    event.target.style.color = "white";
+}
+
+// document.getElementById("donateBtn").addEventListener("click", function () {
+
+//     const name = document.getElementById("name").value.trim();
+//     const email = document.getElementById("email").value.trim();
+//     const address = document.getElementById("address").value.trim();
+//     const errorMsg = document.getElementById("errorMsg");
+
+//     if (name === "" || email === "" || address === "" || selectedAmounts === null) {
+//         errorMsg.innerText = "Please fill the field";
+//     } else {
+//         errorMsg.innerText = "";
+//         alert("Donation Successful!");
+//     }
+
+// });
+
+document.getElementById("donateBtn").addEventListener("click", function () {
+
+    const name = document.getElementById("name").value.trim();
+    const email = document.getElementById("email").value.trim();
+    const address = document.getElementById("address").value.trim();
+
+    if (name === "" || email === "" || address === "" || selectedAmount === null) {
+        document.getElementById("errorMsg").innerText = "Please fill the field";
+    } else {
+        // Go to next page only if valid
+        window.location.href = "donatesecure.html";
+    }
+
+});
+
+
+
+
+
+
+</script>
+</body>
+</html>
